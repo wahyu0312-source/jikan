@@ -3,10 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>デジタル工数集計 業務フロー図</title>
+    <title>デジタル工数集計 業務フロー ＆ 管理者ガイドライン</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
     <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #e5e7eb;
+        }
+
+        /* Styles untuk Flowchart A4 */
         @media print {
             body { 
                 background-color: white; 
@@ -25,13 +37,14 @@
                 margin: 0; 
                 padding: 0; 
             }
-            /* 印刷時に矢印などのズレを防ぐ */
             .page-break-inside-avoid {
                 page-break-inside: avoid;
             }
+            #admin-guidelines {
+                page-break-before: always;
+            }
         }
         .a4-container {
-            /* A4縦サイズをシミュレート（210mm × 297mm） */
             width: 210mm;
             min-height: 297mm;
             margin: 0 auto;
@@ -40,21 +53,66 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             box-sizing: border-box;
         }
+
+        /* Styles untuk Bagian Admin Guidelines */
+        .admin-bg {
+            background-color: #f3f4f6;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth scrolling untuk sublink */
+        html {
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
-<body class="bg-gray-200 py-8 font-sans text-gray-800">
-    <div class="a4-container print-shadow-none flex flex-col">
+<body class="py-8 text-gray-800 antialiased">
+
+    <div class="a4-container print-shadow-none flex flex-col mb-12 relative">
        
-       <!-- 1. ヘッダー -->
+        <div class="mb-4 bg-red-50 border-l-4 border-red-600 p-3 rounded shadow-sm flex items-center justify-between z-10">
+            <div class="flex items-center">
+                <i data-lucide="alert-octagon" class="w-5 h-5 text-red-600 mr-2 animate-pulse"></i>
+                <span class="text-sm font-bold text-red-800 tracking-wide">【重要】システム管理・編集を行う方は、必ずガイドラインを確認してください</span>
+            </div>
+            <a href="#admin-guidelines" class="text-xs bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-bold transition shadow-sm flex items-center">
+                <i data-lucide="arrow-down-circle" class="w-4 h-4 mr-1"></i> ガイドラインへ移動
+            </a>
+        </div>
+
        <header class="text-center mb-6 border-b-2 border-gray-800 pb-3 shrink-0">
            <h1 class="text-3xl font-extrabold text-gray-900 tracking-wider">デジタル工数集計システム 業務フロー</h1>
            <p class="text-gray-600 mt-2 text-sm font-medium">各部署の責任区分と具体的な作業手順 （シャトルガード X班 / YZ班）</p>
        </header>
 
-       <!-- フロー全体コンテナ（余白を均等に分配） -->
        <div class="flex-1 flex flex-col justify-between gap-1 relative">
            
-           <!-- STEP 1. 生産管理部 -->
            <div class="flex items-stretch bg-white border border-blue-200 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid">
                <div class="bg-blue-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
                    <i data-lucide="settings" class="w-8 h-8 mb-1"></i>
@@ -72,20 +130,17 @@
                </div>
            </div>
 
-           <!-- 接続矢印 -->
            <div class="flex justify-center my-0.5 z-10 shrink-0">
                <div class="bg-white px-2 py-0.5 rounded-full flex flex-col items-center text-blue-600">
                    <i data-lucide="chevrons-down" class="w-6 h-6"></i>
                </div>
            </div>
 
-           <!-- STEP 2. 製造現場（最重要ハイライト） -->
            <div class="flex items-stretch bg-white border-4 border-orange-400 rounded-lg overflow-hidden shadow-md relative page-break-inside-avoid">
                <div class="absolute top-0 right-0 bg-orange-500 text-white text-[11px] font-bold px-4 py-1 rounded-bl-lg z-10 shadow-sm">
                    ★ 現場作業員のメインタスク
                </div>
                <div class="bg-orange-500 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0 relative overflow-hidden">
-                   <!-- 背景の装飾 -->
                    <i data-lucide="users" class="w-24 h-24 absolute opacity-10 -right-4 -bottom-4"></i>
                    <i data-lucide="users" class="w-9 h-9 mb-1 relative z-10"></i>
                    <span class="font-bold text-lg tracking-wide relative z-10">製造現場</span>
@@ -93,8 +148,6 @@
                </div>
                
                <div class="p-5 flex-1 bg-orange-50/50 flex flex-col justify-center">
-                   
-                   <!-- 判断：いつ入力するか -->
                    <div class="mb-4">
                        <h3 class="font-bold text-gray-900 text-base mb-3 flex items-center bg-orange-100 p-1.5 rounded w-max pr-4">
                            <i data-lucide="clock" class="w-5 h-5 mx-2 text-orange-600"></i> 【判断】 いつ入力するか？ （以下の3つのタイミング）
@@ -126,7 +179,6 @@
                        </div>
                    </div>
 
-                   <!-- 作業：何を入力するか -->
                    <div class="border-t-2 border-dashed border-orange-300 pt-3">
                        <h3 class="font-bold text-gray-900 text-base mb-2 flex items-center">
                            <i data-lucide="tablet-smartphone" class="w-5 h-5 mr-2 text-orange-600"></i> 【作業】 何を入力するか？
@@ -143,11 +195,9 @@
                            <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">作業時間</span>
                        </div>
                    </div>
-
                </div>
            </div>
 
-           <!-- 接続矢印 -->
            <div class="flex justify-center my-0.5 z-10 shrink-0">
                <div class="bg-white rounded-full flex flex-col items-center">
                    <span class="text-[10px] text-gray-500 font-bold bg-white px-2 tracking-widest uppercase">自動送信</span>
@@ -155,7 +205,6 @@
                </div>
            </div>
 
-           <!-- STEP 3. システム -->
            <div class="flex items-stretch bg-white border border-gray-300 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid">
                <div class="bg-gray-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
                    <i data-lucide="database" class="w-8 h-8 mb-1"></i>
@@ -186,7 +235,6 @@
                </div>
            </div>
 
-           <!-- 接続矢印 -->
            <div class="flex justify-center my-0.5 z-10 shrink-0">
                <div class="bg-white rounded-full flex flex-col items-center">
                    <span class="text-[10px] text-gray-500 font-bold bg-white px-2 tracking-widest uppercase">リアルタイム可視化</span>
@@ -194,7 +242,6 @@
                </div>
            </div>
 
-           <!-- STEP 4. 管理者・経営層 ＆ 現場 -->
            <div class="flex items-stretch bg-white border border-emerald-300 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid mb-2">
                <div class="bg-emerald-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
                    <i data-lucide="bar-chart-3" class="w-8 h-8 mb-1"></i>
@@ -215,18 +262,6 @@
                            </h4>
                            <p class="text-[11px] font-medium text-gray-800 leading-tight">蓄積された実績データから、製品ごとの正確な「標準時間」と「原価」を算出する。</p>
                        </div>
-                       <div class="bg-emerald-50 p-2 rounded border-l-4 border-emerald-500">
-                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
-                               <i data-lucide="user-check" class="w-3 h-3 mr-1"></i> 【管理者】
-                           </h4>
-                           <p class="text-[11px] font-medium text-gray-800 leading-tight">各作業者の時間実績に基づく公平なスキル評価と、無理のない適正な人員配置を行う。</p>
-                       </div>
-                       <div class="bg-blue-50 p-2 rounded border-l-4 border-blue-600">
-                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
-                               <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> 【経営層】
-                           </h4>
-                           <p class="text-[11px] font-medium text-gray-800 leading-tight">客観的なデータを根拠として、作業の負担軽減・時間短縮のための設備投資（工具の導入など）を決定する。</p>
-                       </div>
                        <div class="col-span-2 bg-purple-50 p-2.5 rounded border-l-4 border-purple-500 mt-1">
                            <h4 class="text-xs font-bold text-gray-600 mb-1 flex items-center">
                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-1"></i> <span class="text-purple-700">【製造管理者】 システムの運用保守・継続的改善</span>
@@ -240,7 +275,6 @@
                </div>
            </div>
            
-           <!-- 相談窓口（フロー外の共通事項） -->
            <div class="mt-2 bg-yellow-50 border border-yellow-300 rounded-lg p-3 flex items-center shadow-sm shrink-0 page-break-inside-avoid">
                <div class="bg-yellow-400 text-yellow-900 rounded-full p-2 mr-3 shrink-0">
                    <i data-lucide="message-circle-question" class="w-5 h-5"></i>
@@ -252,16 +286,160 @@
            </div>
 
        </div>
-       
-       <!-- フッター -->
-       <footer class="mt-3 text-right text-xs text-gray-400 font-medium shrink-0">
-           作成日: 2026年3月 | 対象: デジタル工数集計システム利用部門
-       </footer>
     </div>
-    
+
+
+    <div id="admin-guidelines" class="admin-bg border-t-8 border-red-700 w-full">
+        <header class="bg-gradient-to-r from-red-800 to-orange-700 text-white pt-16 pb-24 px-4 text-center shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <i class="fas fa-exclamation-triangle text-9xl absolute -top-10 -left-10 animate-pulse"></i>
+                <i class="fab fa-wpforms text-9xl absolute top-20 -right-10 animate-pulse delay-700"></i>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto animate-on-scroll">
+                <span class="bg-white text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block shadow-sm">
+                    管理者・編集者向け
+                </span>
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+                    【重要】編集時の注意事項<br>
+                    <span class="text-xl md:text-2xl text-orange-200 font-normal">Googleフォーム＆スプレッドシート</span>
+                </h1>
+                <p class="text-orange-100 mb-8 max-w-2xl mx-auto">
+                    フォームやスプレッドシートを編集する担当者（管理者）へのお願いです。<br>
+                    システムエラーやデータ消失を防ぐため、編集前に必ず以下のルールをご確認ください。<br>
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://docs.google.com/forms/d/1Bajh0_mqV86kyWlcIo7Bcwb4UWYS8xpkkB-klQWj3qY/edit" target="_blank" class="bg-orange-500 hover:bg-orange-400 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 flex items-center shadow-lg hover:shadow-orange-500/50">
+                        <i class="fab fa-wpforms mr-2 text-xl"></i> フォームを開く
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/1405GiGFyGIGhNcnDTYAvowjQFCgd2C5llfH2C33xuQA/edit?gid=1530776706#gid=1530776706" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 flex items-center shadow-lg hover:shadow-emerald-500/50">
+                        <i class="fas fa-table mr-2 text-xl"></i> シートを開く
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-5xl mx-auto px-4 -mt-12 relative z-20 pb-16">
+
+            <section class="mb-12">
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-orange-500 mb-6 animate-on-scroll delay-100 flex items-center">
+                    <div class="bg-orange-100 p-3 rounded-full text-orange-600 mr-4">
+                        <i class="fab fa-google text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold">1. フォームを編集する際のルール</h2>
+                        <p class="text-gray-500 text-sm">Googleフォームの設問を変更するときのお願い</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card rounded-xl p-6 border border-red-100 border-l-4 border-l-red-500 animate-on-scroll delay-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-red-500 text-white text-xs px-2 py-1 rounded-bl-lg font-bold">絶対NG</div>
+                        <h3 class="font-bold text-lg text-red-700 mb-2"><i class="fas fa-trash-alt mr-2"></i>既存の質問を「削除」しない</h3>
+                        <p class="text-gray-700 text-sm mb-3">質問を削除すると、過去の回答データが消えたりズレたりしてしまいます。不要になった質問は削除せず、タイトルに「【使用禁止】」と追記するか、回答者から見えないように設定してください。</p>
+                        
+                        <h3 class="font-bold text-lg text-red-700 mb-2 mt-4"><i class="fas fa-exchange-alt mr-2"></i>質問タイプを変更しない</h3>
+                        <p class="text-gray-700 text-sm">「記述式」から「選択式」へ変更するなど、質問の形式を変えると集計エラーになります。新しい形式にしたい場合は、新しく質問を追加してください。</p>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 border border-yellow-100 border-l-4 border-l-yellow-400 animate-on-scroll delay-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-xs px-2 py-1 rounded-bl-lg font-bold">要注意</div>
+                        <h3 class="font-bold text-lg text-yellow-700 mb-2"><i class="fas fa-edit mr-2"></i>選択肢の文字変更に注意</h3>
+                        <p class="text-gray-700 text-sm mb-3">選択肢のテキスト（AをBに変えるなど）を変更すると、過去のデータは「古い文字」、これからのデータは「新しい文字」として、別々に集計されてしまいます。</p>
+
+                        <h3 class="font-bold text-lg text-yellow-700 mb-2 mt-4"><i class="fas fa-sort-amount-up mr-2"></i>質問の順番を入れ替えない</h3>
+                        <p class="text-gray-700 text-sm">フォーム上で順番を入れ替えても、スプレッドシートの列の順番は変わりません。データがごちゃ混ぜになる危険があります。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-emerald-500 mb-6 animate-on-scroll delay-100 flex items-center mt-12">
+                    <div class="bg-emerald-100 p-3 rounded-full text-emerald-600 mr-4">
+                        <i class="fas fa-file-excel text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold">2. スプレッドシートを編集する際のルール</h2>
+                        <p class="text-gray-500 text-sm">回答が自動で入ってくるシートを扱うときのお願い</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card rounded-xl p-6 border border-red-100 border-l-4 border-l-red-500 animate-on-scroll delay-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-red-500 text-white text-xs px-2 py-1 rounded-bl-lg font-bold">絶対NG</div>
+                        <ul class="space-y-4">
+                            <li>
+                                <h3 class="font-bold text-lg text-red-700"><i class="fas fa-keyboard mr-2"></i>回答シートの「直接編集」</h3>
+                                <p class="text-gray-700 text-sm">回答が入ってくるシート（「フォームの回答 1」など）の文字を直接書き換えたり、手動で新しい行を追加・削除するのは絶対にやめてください。</p>
+                            </li>
+                            <li>
+                                <h3 class="font-bold text-lg text-red-700"><i class="fas fa-columns mr-2"></i>列の移動や名前の変更</h3>
+                                <p class="text-gray-700 text-sm">列の順番を動かしたり、一番上の行（ヘッダー）の文字を変更しないでください。フォームからのデータが正しく入らなくなります。</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 border border-blue-100 border-l-4 border-l-blue-500 animate-on-scroll delay-300 relative overflow-hidden bg-blue-50">
+                        <div class="absolute top-0 right-0 bg-blue-500 text-white text-xs px-2 py-1 rounded-bl-lg font-bold"><i class="fas fa-info-circle"></i> なぜダメなの？</div>
+                        <h3 class="font-bold text-lg text-blue-800 mb-3">システムが停止する原因になります</h3>
+                        <p class="text-gray-700 text-sm mb-4">
+                            スプレッドシートの構造（列の順番や名前）が変わったり、直接データを書き換えたりすると、裏側で動いている「自動集計ツール」や「データ分析システム」がエラーを起こし、正しいデータが見られなくなってしまいます。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="bg-slate-800 rounded-xl shadow-lg p-8 text-white animate-on-scroll delay-400">
+                    <div class="flex items-center mb-6 border-b border-slate-600 pb-4">
+                        <i class="fas fa-shield-alt text-3xl mr-4 text-orange-400"></i>
+                        <div>
+                            <h2 class="text-2xl font-bold">3. 安全に運用するための3つのルール</h2>
+                            <p class="text-slate-300 text-sm">トラブルを防ぐためのアクション</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white/5 p-5 rounded-lg border border-white/10 hover:bg-white/10 transition">
+                            <div class="text-orange-400 text-2xl mb-3"><i class="fas fa-comments"></i></div>
+                            <h3 class="font-bold text-lg mb-2 text-white">1. 大きな変更は事前に相談</h3>
+                            <p class="text-sm text-slate-300">項目を大きく変更したい、または削除したい場合は、作業を行う前に必ずシステム担当者（エンジニア）へご相談ください。</p>
+                        </div>
+                        <div class="bg-white/5 p-5 rounded-lg border border-white/10 hover:bg-white/10 transition">
+                            <div class="text-orange-400 text-2xl mb-3"><i class="fas fa-paper-plane"></i></div>
+                            <h3 class="font-bold text-lg mb-2 text-white">2. 編集後は必ず「テスト送信」</h3>
+                            <p class="text-sm text-slate-300">フォームを編集した後は、必ず自分でテスト回答を入力し、スプレッドシートにエラーなく記録されるか確認してください。</p>
+                        </div>
+                        <div class="bg-white/5 p-5 rounded-lg border border-white/10 hover:bg-white/10 transition">
+                            <div class="text-orange-400 text-2xl mb-3"><i class="fas fa-eye"></i></div>
+                            <h3 class="font-bold text-lg mb-2 text-white">3. データを見る時は別シートで</h3>
+                            <p class="text-sm text-slate-300">データに色を付けたり集計したりする場合は、回答シートを直接触らず、必ず「閲覧用（集計用）」として用意された別のシートで行ってください。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-8 text-gray-500 text-sm pb-8 border-t border-gray-300 pt-6 max-w-5xl mx-auto">
+            <p>問い合わせ　山口（設計）・ワーユ（生産技術） | 最終更新日: 2026年3月3日</p>
+        </footer>
+    </div>
+
     <script>
-        // Feather iconsの初期化
+        // Inisialisasi Lucide Icons (Untuk Flowchart & Sublink)
         lucide.createIcons();
+
+        // Script Animasi Scroll (Untuk Bagian Admin)
+        document.addEventListener("DOMContentLoaded", () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach((el, index) => {
+                if(!el.classList.contains('delay-100') && !el.classList.contains('delay-200') && !el.classList.contains('delay-300') && !el.classList.contains('delay-400')) {
+                    el.style.animationDelay = `${(index + 1) * 100}ms`;
+                }
+            });
+        });
     </script>
 </body>
 </html>
