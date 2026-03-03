@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>デジタル工数集計 業務フロー図</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @media print {
+            body { 
+                background-color: white; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact; 
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-shadow-none { 
+                box-shadow: none !important; 
+                border: none !important; 
+            }
+            .a4-container { 
+                width: 100%; 
+                max-width: 100%; 
+                margin: 0; 
+                padding: 0; 
+            }
+            /* 印刷時に矢印などのズレを防ぐ */
+            .page-break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+        .a4-container {
+            /* A4縦サイズをシミュレート（210mm × 297mm） */
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 12mm 15mm;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 py-8 font-sans text-gray-800">
+    <div class="a4-container print-shadow-none flex flex-col">
+       
+       <!-- 1. ヘッダー -->
+       <header class="text-center mb-6 border-b-2 border-gray-800 pb-3 shrink-0">
+           <h1 class="text-3xl font-extrabold text-gray-900 tracking-wider">デジタル工数集計システム 業務フロー</h1>
+           <p class="text-gray-600 mt-2 text-sm font-medium">各部署の責任区分と具体的な作業手順 （シャトルガード X班 / YZ班）</p>
+       </header>
+
+       <!-- フロー全体コンテナ（余白を均等に分配） -->
+       <div class="flex-1 flex flex-col justify-between gap-1 relative">
+           
+           <!-- STEP 1. 生産管理部 -->
+           <div class="flex items-stretch bg-white border border-blue-200 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid">
+               <div class="bg-blue-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
+                   <i data-lucide="settings" class="w-8 h-8 mb-1"></i>
+                   <span class="font-bold text-lg tracking-wide">生産管理部</span>
+                   <span class="text-xs mt-2 bg-blue-800 px-3 py-1 rounded-full font-bold shadow-inner">事前準備</span>
+               </div>
+               <div class="p-4 flex-1 flex flex-col justify-center">
+                   <h3 class="font-bold text-gray-800 text-base mb-2 flex items-center">
+                       <i data-lucide="file-spreadsheet" class="w-5 h-5 mr-2 text-blue-600"></i> マスターデータの更新 （週次 / 月次）
+                   </h3>
+                   <ul class="text-sm text-gray-700 space-y-1.5 list-disc ml-6 font-medium">
+                       <li>作業ID (指示書No / ロットNo)、得意先、品目コード等のリストを抽出。</li>
+                       <li>現場タブレットの入力フォーム (プルダウン選択肢) に最新データを反映させる。</li>
+                   </ul>
+               </div>
+           </div>
+
+           <!-- 接続矢印 -->
+           <div class="flex justify-center my-0.5 z-10 shrink-0">
+               <div class="bg-white px-2 py-0.5 rounded-full flex flex-col items-center text-blue-600">
+                   <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+               </div>
+           </div>
+
+           <!-- STEP 2. 製造現場（最重要ハイライト） -->
+           <div class="flex items-stretch bg-white border-4 border-orange-400 rounded-lg overflow-hidden shadow-md relative page-break-inside-avoid">
+               <div class="absolute top-0 right-0 bg-orange-500 text-white text-[11px] font-bold px-4 py-1 rounded-bl-lg z-10 shadow-sm">
+                   ★ 現場作業員のメインタスク
+               </div>
+               <div class="bg-orange-500 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0 relative overflow-hidden">
+                   <!-- 背景の装飾 -->
+                   <i data-lucide="users" class="w-24 h-24 absolute opacity-10 -right-4 -bottom-4"></i>
+                   <i data-lucide="users" class="w-9 h-9 mb-1 relative z-10"></i>
+                   <span class="font-bold text-lg tracking-wide relative z-10">製造現場</span>
+                   <span class="text-xs mt-2 bg-orange-700 px-3 py-1 rounded-full font-bold shadow-inner relative z-10">実績の入力</span>
+               </div>
+               
+               <div class="p-5 flex-1 bg-orange-50/50 flex flex-col justify-center">
+                   
+                   <!-- 判断：いつ入力するか -->
+                   <div class="mb-4">
+                       <h3 class="font-bold text-gray-900 text-base mb-3 flex items-center bg-orange-100 p-1.5 rounded w-max pr-4">
+                           <i data-lucide="clock" class="w-5 h-5 mx-2 text-orange-600"></i> 【判断】 いつ入力するか？ （以下の3つのタイミング）
+                       </h3>
+                       <div class="grid grid-cols-1 gap-2 ml-4">
+                           <div class="flex items-center bg-white p-2.5 rounded shadow-sm border border-orange-200 text-sm">
+                               <span class="bg-orange-500 text-white font-bold px-2 py-0.5 rounded mr-3 text-center">①</span>
+                               <span class="w-36 font-bold text-gray-800">1日の作業終了時</span>
+                               <i data-lucide="arrow-right" class="w-4 h-4 mx-2 text-gray-400"></i>
+                               <span class="bg-gray-100 px-3 py-1 rounded border border-gray-300 font-mono text-xs font-bold text-gray-700">ステータス: 本日分終了 (まだ続く)</span>
+                           </div>
+                           <div class="flex items-center bg-white p-2.5 rounded shadow-sm border border-orange-200 text-sm">
+                               <span class="bg-orange-500 text-white font-bold px-2 py-0.5 rounded mr-3 text-center">②</span>
+                               <span class="w-36 font-bold text-gray-800">全工程完了時</span>
+                               <i data-lucide="arrow-right" class="w-4 h-4 mx-2 text-gray-400"></i>
+                               <span class="bg-blue-50 px-3 py-1 rounded border border-blue-300 font-mono text-xs font-bold text-blue-800">ステータス: 全工程完了 (最終)</span>
+                           </div>
+                           <div class="flex items-center bg-white p-2.5 rounded shadow-sm border border-red-200 text-sm relative overflow-hidden">
+                               <div class="absolute left-0 top-0 bottom-0 w-1 bg-red-400"></div>
+                               <span class="bg-orange-500 text-white font-bold px-2 py-0.5 rounded mr-3 ml-1 text-center">③</span>
+                               <span class="w-36 font-bold text-red-600 flex items-center">
+                                   <i data-lucide="alert-triangle" class="w-4 h-4 mr-1"></i> 作業中断・トラブル
+                               </span>
+                               <i data-lucide="arrow-right" class="w-4 h-4 mx-2 text-gray-400"></i>
+                               <span class="bg-red-50 px-3 py-1 rounded border border-red-300 font-mono text-xs font-bold text-red-800 flex items-center">
+                                   ステータス: HOLD <span class="mx-2 text-red-400">+</span> 理由を選択
+                               </span>
+                           </div>
+                       </div>
+                   </div>
+
+                   <!-- 作業：何を入力するか -->
+                   <div class="border-t-2 border-dashed border-orange-300 pt-3">
+                       <h3 class="font-bold text-gray-900 text-base mb-2 flex items-center">
+                           <i data-lucide="tablet-smartphone" class="w-5 h-5 mr-2 text-orange-600"></i> 【作業】 何を入力するか？
+                       </h3>
+                       <p class="text-sm text-gray-700 mb-2.5 ml-7 font-medium">マニュアルに従い、現場タブレットから以下の項目を選択して<span class="font-bold text-orange-600">「送信」</span>ボタンを押す。</p>
+                       <div class="flex flex-wrap gap-2 ml-7">
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">日付</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">担当者</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">得意先</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">品目コード</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">作業ID</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">作業区分</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">製作数(台)</span>
+                           <span class="bg-white border border-gray-300 text-gray-800 font-medium text-xs px-2.5 py-1 rounded shadow-sm">作業時間</span>
+                       </div>
+                   </div>
+
+               </div>
+           </div>
+
+           <!-- 接続矢印 -->
+           <div class="flex justify-center my-0.5 z-10 shrink-0">
+               <div class="bg-white rounded-full flex flex-col items-center">
+                   <span class="text-[10px] text-gray-500 font-bold bg-white px-2 tracking-widest uppercase">自動送信</span>
+                   <i data-lucide="chevrons-down" class="w-6 h-6 text-gray-400"></i>
+               </div>
+           </div>
+
+           <!-- STEP 3. システム -->
+           <div class="flex items-stretch bg-white border border-gray-300 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid">
+               <div class="bg-gray-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
+                   <i data-lucide="database" class="w-8 h-8 mb-1"></i>
+                   <span class="font-bold text-lg tracking-wide">システム</span>
+                   <span class="text-xs mt-2 bg-gray-800 px-3 py-1 rounded-full font-bold shadow-inner">自動処理 (裏側)</span>
+               </div>
+               <div class="p-4 flex-1 bg-gray-50 flex flex-col justify-center">
+                   <div class="grid grid-cols-2 gap-6">
+                       <div class="bg-white p-3 rounded border border-gray-200 shadow-sm">
+                           <h3 class="font-bold text-gray-800 text-sm mb-2 flex items-center border-b pb-1">
+                               <i data-lucide="cpu" class="w-4 h-4 mr-1 text-gray-500"></i> バックグラウンド処理
+                           </h3>
+                           <ul class="text-xs text-gray-700 space-y-1.5 list-disc ml-4 font-medium">
+                               <li>送信データをスプレッドシート(FACT等)へ自動蓄積。</li>
+                               <li>作業IDをキーに生産管理データと紐付け、作業時間を自動計算。</li>
+                           </ul>
+                       </div>
+                       <div class="bg-white p-3 rounded border border-gray-200 shadow-sm">
+                           <h3 class="font-bold text-gray-800 text-sm mb-2 flex items-center border-b pb-1">
+                               <i data-lucide="layout-dashboard" class="w-4 h-4 mr-1 text-gray-500"></i> 画面データの生成
+                           </h3>
+                           <ul class="text-xs text-gray-700 space-y-1.5 list-disc ml-4 font-medium">
+                               <li>現場モニター用グラフ (HOLD状況等) の最新化。</li>
+                               <li>管理者用ダッシュボードの自動更新。</li>
+                           </ul>
+                       </div>
+                   </div>
+               </div>
+           </div>
+
+           <!-- 接続矢印 -->
+           <div class="flex justify-center my-0.5 z-10 shrink-0">
+               <div class="bg-white rounded-full flex flex-col items-center">
+                   <span class="text-[10px] text-gray-500 font-bold bg-white px-2 tracking-widest uppercase">リアルタイム可視化</span>
+                   <i data-lucide="chevrons-down" class="w-6 h-6 text-gray-400"></i>
+               </div>
+           </div>
+
+           <!-- STEP 4. 管理者・経営層 ＆ 現場 -->
+           <div class="flex items-stretch bg-white border border-emerald-300 rounded-lg overflow-hidden shadow-sm page-break-inside-avoid mb-2">
+               <div class="bg-emerald-600 text-white w-40 flex flex-col items-center justify-center p-3 text-center shrink-0">
+                   <i data-lucide="bar-chart-3" class="w-8 h-8 mb-1"></i>
+                   <span class="font-bold text-base leading-tight tracking-wide mb-1">管理者・経営層<br><span class="text-sm">＆ 製造現場</span></span>
+                   <span class="text-xs mt-1 bg-emerald-800 px-3 py-1 rounded-full font-bold shadow-inner">確認・改善</span>
+               </div>
+               <div class="p-4 flex-1 flex flex-col justify-center">
+                   <div class="grid grid-cols-2 gap-x-5 gap-y-3">
+                       <div class="bg-orange-50 p-2 rounded border-l-4 border-orange-400">
+                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
+                               <i data-lucide="monitor" class="w-3 h-3 mr-1"></i> 【現場 ＆ 管理者】
+                           </h4>
+                           <p class="text-[11px] font-medium text-gray-800 leading-tight">現場モニターにて、リアルタイムの作業進捗、達成率、HOLD状況を共有し素早いフォローへ繋げる。</p>
+                       </div>
+                       <div class="bg-emerald-50 p-2 rounded border-l-4 border-emerald-500">
+                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
+                               <i data-lucide="calculator" class="w-3 h-3 mr-1"></i> 【管理者】
+                           </h4>
+                           <p class="text-[11px] font-medium text-gray-800 leading-tight">蓄積された実績データから、製品ごとの正確な「標準時間」と「原価」を算出する。</p>
+                       </div>
+                       <div class="bg-emerald-50 p-2 rounded border-l-4 border-emerald-500">
+                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
+                               <i data-lucide="user-check" class="w-3 h-3 mr-1"></i> 【管理者】
+                           </h4>
+                           <p class="text-[11px] font-medium text-gray-800 leading-tight">各作業者の時間実績に基づく公平なスキル評価と、無理のない適正な人員配置を行う。</p>
+                       </div>
+                       <div class="bg-blue-50 p-2 rounded border-l-4 border-blue-600">
+                           <h4 class="text-xs font-bold text-gray-600 mb-0.5 flex items-center">
+                               <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> 【経営層】
+                           </h4>
+                           <p class="text-[11px] font-medium text-gray-800 leading-tight">客観的なデータを根拠として、作業の負担軽減・時間短縮のための設備投資（工具の導入など）を決定する。</p>
+                       </div>
+                       <div class="col-span-2 bg-purple-50 p-2.5 rounded border-l-4 border-purple-500 mt-1">
+                           <h4 class="text-xs font-bold text-gray-600 mb-1 flex items-center">
+                               <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-1"></i> <span class="text-purple-700">【製造管理者】 システムの運用保守・継続的改善</span>
+                           </h4>
+                           <ul class="text-[11px] font-medium text-gray-800 leading-tight list-disc ml-4 space-y-1">
+                               <li>データが集まってきたら、定期的に集計する項目の見直しを行い、システムと運用ルールをブラッシュアップしていく。</li>
+                               <li>人員の配置変更などがあった際は、製造管理者が入力フォーム（担当者の選択肢等）の編集・更新を速やかに行う。</li>
+                           </ul>
+                       </div>
+                   </div>
+               </div>
+           </div>
+           
+           <!-- 相談窓口（フロー外の共通事項） -->
+           <div class="mt-2 bg-yellow-50 border border-yellow-300 rounded-lg p-3 flex items-center shadow-sm shrink-0 page-break-inside-avoid">
+               <div class="bg-yellow-400 text-yellow-900 rounded-full p-2 mr-3 shrink-0">
+                   <i data-lucide="message-circle-question" class="w-5 h-5"></i>
+               </div>
+               <div>
+                   <h4 class="text-sm font-bold text-yellow-900 mb-0.5">システムに関するお問い合わせ・ご相談窓口</h4>
+                   <p class="text-xs text-gray-800 font-medium">システム的なトラブル、疑問点、または改善案などがございましたら、<span class="font-bold text-yellow-900 bg-yellow-200 px-1 rounded">生産技術部 ワーユ</span> もしくは <span class="font-bold text-yellow-900 bg-yellow-200 px-1 rounded">設計 山口</span> までお気軽にご相談ください。</p>
+               </div>
+           </div>
+
+       </div>
+       
+       <!-- フッター -->
+       <footer class="mt-3 text-right text-xs text-gray-400 font-medium shrink-0">
+           作成日: 2026年3月 | 対象: デジタル工数集計システム利用部門
+       </footer>
+    </div>
+    
+    <script>
+        // Feather iconsの初期化
+        lucide.createIcons();
+    </script>
+</body>
+</html>
